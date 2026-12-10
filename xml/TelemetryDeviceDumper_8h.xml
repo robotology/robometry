@@ -8,6 +8,9 @@
     <includes local="no">yarp/dev/IEncoders.h</includes>
     <includes local="no">yarp/dev/IMotorEncoders.h</includes>
     <includes local="no">yarp/dev/IPidControl.h</includes>
+    <includes local="no">yarp/dev/IPositionControl.h</includes>
+    <includes local="no">yarp/dev/IPositionDirect.h</includes>
+    <includes local="no">yarp/dev/IVelocityControl.h</includes>
     <includes local="no">yarp/dev/IAmplifierControl.h</includes>
     <includes local="no">yarp/dev/IControlMode.h</includes>
     <includes local="no">yarp/dev/IInteractionMode.h</includes>
@@ -28,37 +31,43 @@
     <includes local="no">atomic</includes>
     <includedby refid="TelemetryDeviceDumper_8cpp" local="yes">/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp</includedby>
     <incdepgraph>
-      <node id="24">
+      <node id="27">
         <label>atomic</label>
       </node>
       <node id="6">
         <label>yarp/dev/IMotorEncoders.h</label>
       </node>
-      <node id="14">
+      <node id="17">
         <label>yarp/dev/ITorqueControl.h</label>
       </node>
       <node id="5">
         <label>yarp/dev/IEncoders.h</label>
       </node>
+      <node id="10">
+        <label>yarp/dev/IVelocityControl.h</label>
+      </node>
       <node id="3">
         <label>yarp/dev/IWrapper.h</label>
       </node>
-      <node id="15">
+      <node id="18">
         <label>yarp/dev/PolyDriver.h</label>
       </node>
-      <node id="20">
+      <node id="23">
         <label>string</label>
       </node>
-      <node id="19">
+      <node id="22">
         <label>map</label>
       </node>
-      <node id="11">
+      <node id="14">
         <label>yarp/dev/ILocalization2D.h</label>
       </node>
-      <node id="13">
+      <node id="16">
         <label>yarp/dev/IMotor.h</label>
       </node>
-      <node id="16">
+      <node id="8">
+        <label>yarp/dev/IPositionControl.h</label>
+      </node>
+      <node id="19">
         <label>yarp/os/LogStream.h</label>
       </node>
       <node id="1">
@@ -110,41 +119,50 @@
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
       </node>
-      <node id="22">
+      <node id="25">
         <label>vector</label>
       </node>
-      <node id="17">
+      <node id="9">
+        <label>yarp/dev/IPositionDirect.h</label>
+      </node>
+      <node id="20">
         <label>yarp/os/PeriodicThread.h</label>
       </node>
       <node id="4">
         <label>yarp/dev/IMultipleWrapper.h</label>
       </node>
-      <node id="9">
+      <node id="12">
         <label>yarp/dev/IControlMode.h</label>
       </node>
       <node id="2">
         <label>yarp/dev/DeviceDriver.h</label>
       </node>
-      <node id="8">
+      <node id="11">
         <label>yarp/dev/IAmplifierControl.h</label>
       </node>
-      <node id="10">
+      <node id="13">
         <label>yarp/dev/IInteractionMode.h</label>
       </node>
-      <node id="18">
+      <node id="21">
         <label>unordered_map</label>
       </node>
-      <node id="12">
+      <node id="15">
         <label>iCub/IRawValuesPublisher.h</label>
       </node>
-      <node id="23">
+      <node id="26">
         <label>mutex</label>
       </node>
       <node id="7">
         <label>yarp/dev/IPidControl.h</label>
       </node>
-      <node id="21">
+      <node id="24">
         <label>memory</label>
       </node>
     </incdepgraph>

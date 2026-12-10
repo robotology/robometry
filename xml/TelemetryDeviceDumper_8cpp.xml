@@ -4,21 +4,29 @@
     <compoundname>TelemetryDeviceDumper.cpp</compoundname>
     <includes refid="TelemetryDeviceDumper_8h" local="yes">TelemetryDeviceDumper.h</includes>
     <includes local="no">yarp/conf/version.h</includes>
+    <includes local="no">yarp/os/SystemClock.h</includes>
     <includes local="no">array</includes>
     <includes local="no">algorithm</includes>
     <includes local="no">cmath</includes>
+    <includes local="no">limits</includes>
     <includes local="no">string</includes>
     <incdepgraph>
-      <node id="5">
-        <label>cmath</label>
+      <node id="7">
+        <label>limits</label>
       </node>
       <node id="6">
+        <label>cmath</label>
+      </node>
+      <node id="8">
         <label>string</label>
       </node>
       <node id="2">
         <label>yarp/conf/version.h</label>
       </node>
       <node id="3">
+        <label>yarp/os/SystemClock.h</label>
+      </node>
+      <node id="4">
         <label>array</label>
       </node>
       <node id="1">
@@ -34,8 +42,12 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
-      <node id="4">
+      <node id="5">
         <label>algorithm</label>
       </node>
     </incdepgraph>
@@ -55,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="20" column="18" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="20" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="22" column="18" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="22" bodyend="-1"/>
       </memberdef>
       </sectiondef>
       <sectiondef kind="func">
@@ -74,7 +86,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="23" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="23" bodyend="25"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="25" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="25" bodyend="27"/>
       </memberdef>
       <memberdef kind="function" id="TelemetryDeviceDumper_8cpp_1a62991d1525d2028103e91700cc4879c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -99,7 +111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="27" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="27" bodyend="36"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="29" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="29" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="TelemetryDeviceDumper_8cpp_1aa8c4118c04fdddd1af38f784b652680a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -124,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="38" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="38" bodyend="56"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="40" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="40" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="TelemetryDeviceDumper_8cpp_1ac95be49df1a671e4a5de7224333a75ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -145,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="58" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="58" bodyend="61"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" line="60" column="6" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.cpp" bodystart="60" bodyend="63"/>
       </memberdef>
       </sectiondef>
     <briefdescription>

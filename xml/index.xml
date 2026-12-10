@@ -230,6 +230,8 @@
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a6cf3ec72bfc5451a6476f36160274f05" kind="variable"><name>controlModes</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a3ed139a36f5b894535705eb794880b1e" kind="variable"><name>interactionModes</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a196a180eeeb12a48e1bcd3338e74ffc8" kind="variable"><name>odometryData</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1a9d2f0b303388ed924137e036b55c65a0" kind="variable"><name>jointVelRef</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1ac123fe42bd0066f4dbd5e9a098aa31e1" kind="variable"><name>jointVelErr</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a803926bb156ff29c9d755cd51c31313a" kind="variable"><name>rawDataValuesMap</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1aa4ae0e5de6d61e89d328344a2a1c97ad" kind="variable"><name>jointNames</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ab42e4771e74a4e6b9339ad1e93856a64" kind="variable"><name>settings</name></member>
@@ -238,6 +240,9 @@
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a49c5503ad3bfa37382904eb321486746" kind="variable"><name>encs</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1aab35ec2f41ecaa62843dc51ccb0bfb33" kind="variable"><name>imotenc</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a6ec9b7085b09343a1e875b13dc3b423f" kind="variable"><name>pid</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1a15c19386abeaf23a18f5a88522824760" kind="variable"><name>position</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1a910b87c3661c997eb1ced684c617f832" kind="variable"><name>positionDirect</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1adf2dc4e4921188cac656923d473a40fa" kind="variable"><name>velocity</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ac738321d2f8cd26e9b26fe8f80d0d62b" kind="variable"><name>amp</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a60fcf5c1580767234236eeb7f3b36f5c" kind="variable"><name>cmod</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ac606ab9a98e759485a9f5dc782cc35b3" kind="variable"><name>imod</name></member>
@@ -255,6 +260,7 @@
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ac6d360aef5b33433d4f19c547b28bf86" kind="function"><name>attachAllControlBoards</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a0739f1564f610528115f2a59b4bd3104" kind="function"><name>openRemapperControlBoard</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1aab470534f8488b17b084c0b081118be4" kind="function"><name>readSensors</name></member>
+    <member refid="classrobometry_1_1TelemetryDeviceDumper_1a01424964dc406df36b8dc2d64608151d" kind="function"><name>readJointTracking</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ae78f9a5b3f7e034e49b9157f6746eba7" kind="function"><name>readOdometryData</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1ad1545c496eba3f16236fff508e8b4813" kind="function"><name>readRawValuesData</name></member>
     <member refid="classrobometry_1_1TelemetryDeviceDumper_1a7d1d2fdc614ef1958a52a45adda86f24" kind="function"><name>resizeBuffers</name></member>
@@ -268,6 +274,9 @@
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a90bfcfc597193baaedb31e070e6e415a" kind="variable"><name>logIControlMode</name></member>
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a695d5cbe3c790150b3dc2b5e40a11ebb" kind="variable"><name>logIInteractionMode</name></member>
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1abb5356c8630304840637279375ee87f4" kind="variable"><name>logIPidControl</name></member>
+    <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ad7d63bec6210a20ba9fd32a304f376a4" kind="variable"><name>logIPositionControl</name></member>
+    <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ab4e6e2dc02fbc269a041275a2ccbeb17" kind="variable"><name>logIPositionDirect</name></member>
+    <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a8e47790fc346293b56d139540d2d9031" kind="variable"><name>logIVelocityControl</name></member>
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ac34ba3850f1b8c9cb4b8b877bd372c70" kind="variable"><name>logIAmplifierControl</name></member>
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1aff9003b38581de24e5ad2f73d93d4f4e" kind="variable"><name>logIMotorTemperatures</name></member>
     <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a61d77e442c214220839403d99cb625a3" kind="variable"><name>logILocalization2D</name></member>

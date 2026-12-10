@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="43" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="43" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="46" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1aea20e082e1ad25bf49cdcf3916fead65" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="44" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="44" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="47" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1ae772df8238c2c5321540624ea0df337a" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="45" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="45" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="48" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a3b347bb866c8d035e1709c9d8ed9c9f6" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="46" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="46" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="49" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a90bfcfc597193baaedb31e070e6e415a" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="47" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="47" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="50" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="50" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a695d5cbe3c790150b3dc2b5e40a11ebb" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -85,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="48" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="48" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="51" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1abb5356c8630304840637279375ee87f4" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -99,7 +99,49 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="49" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="49" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="52" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1ad7d63bec6210a20ba9fd32a304f376a4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool robometry::TelemetryDeviceDumperSettings::logIPositionControl</definition>
+        <argsstring></argsstring>
+        <name>logIPositionControl</name>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="53" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1ab4e6e2dc02fbc269a041275a2ccbeb17" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool robometry::TelemetryDeviceDumperSettings::logIPositionDirect</definition>
+        <argsstring></argsstring>
+        <name>logIPositionDirect</name>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="54" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a8e47790fc346293b56d139540d2d9031" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool robometry::TelemetryDeviceDumperSettings::logIVelocityControl</definition>
+        <argsstring></argsstring>
+        <name>logIVelocityControl</name>
+        <initializer>{ false }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="55" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1ac34ba3850f1b8c9cb4b8b877bd372c70" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -113,7 +155,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="50" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="50" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="56" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1aff9003b38581de24e5ad2f73d93d4f4e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -127,7 +169,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="51" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="51" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="57" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a61d77e442c214220839403d99cb625a3" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -141,7 +183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="52" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="52" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="58" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a192a6928fa1fa72e5ebf6495353b258f" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -155,7 +197,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="53" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="53" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="59" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a426db04b14e76ecba17dee820d6bcd4e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -169,7 +211,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="54" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="54" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="60" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a2c9ae57e226e3d4d047020bb87a05223" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -183,7 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="55" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="55" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="61" column="10" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a6e3f21fff5cdb0cf2137a3f3a67033b0" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -197,7 +239,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="56" column="17" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="56" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="62" column="17" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structrobometry_1_1TelemetryDeviceDumperSettings_1a77af171859f917f1635aac924f176e49" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -211,7 +253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="57" column="17" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="57" bodyend="-1"/>
+        <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="63" column="17" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="63" bodyend="-1"/>
       </memberdef>
       </sectiondef>
     <briefdescription>
@@ -236,7 +278,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="41" column="1" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="41" bodyend="59"/>
+    <location file="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" line="44" column="1" bodyfile="/home/runner/work/robometry/robometry/src/telemetryDeviceDumper/TelemetryDeviceDumper.h" bodystart="44" bodyend="65"/>
     <listofallmembers>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a6e3f21fff5cdb0cf2137a3f3a67033b0" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>localizationRemoteName</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ad3480d3f43d0835936b15594c0bdf0c4" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logControlBoardQuantities</name></member>
@@ -248,8 +290,11 @@
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a3b347bb866c8d035e1709c9d8ed9c9f6" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIMotorEncoders</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1aff9003b38581de24e5ad2f73d93d4f4e" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIMotorTemperatures</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1abb5356c8630304840637279375ee87f4" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIPidControl</name></member>
+      <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ad7d63bec6210a20ba9fd32a304f376a4" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIPositionControl</name></member>
+      <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ab4e6e2dc02fbc269a041275a2ccbeb17" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIPositionDirect</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a192a6928fa1fa72e5ebf6495353b258f" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIRawValuesPublisher</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1ae772df8238c2c5321540624ea0df337a" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logITorqueControl</name></member>
+      <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a8e47790fc346293b56d139540d2d9031" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>logIVelocityControl</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a77af171859f917f1635aac924f176e49" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>rawValuesPublisherRemoteName</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a2c9ae57e226e3d4d047020bb87a05223" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>saveBufferManagerConfiguration</name></member>
       <member refid="structrobometry_1_1TelemetryDeviceDumperSettings_1a426db04b14e76ecba17dee820d6bcd4e" prot="public" virt="non-virtual"><scope>robometry::TelemetryDeviceDumperSettings</scope><name>useRadians</name></member>
