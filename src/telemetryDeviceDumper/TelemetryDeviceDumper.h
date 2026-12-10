@@ -15,6 +15,9 @@
 #include <yarp/dev/IEncoders.h>
 #include <yarp/dev/IMotorEncoders.h>
 #include <yarp/dev/IPidControl.h>
+#include <yarp/dev/IPositionControl.h>
+#include <yarp/dev/IPositionDirect.h>
+#include <yarp/dev/IVelocityControl.h>
 #include <yarp/dev/IAmplifierControl.h>
 #include <yarp/dev/IControlMode.h>
 #include <yarp/dev/IInteractionMode.h>
@@ -47,6 +50,9 @@ struct TelemetryDeviceDumperSettings {
     bool logIControlMode{ false };
     bool logIInteractionMode{ false };
     bool logIPidControl{ false };
+    bool logIPositionControl{ false };
+    bool logIPositionDirect{ false };
+    bool logIVelocityControl{ false };
     bool logIAmplifierControl{ false };
     bool logIMotorTemperatures{ false };
     bool logILocalization2D{ false };
@@ -72,6 +78,9 @@ struct TelemetryDeviceDumperSettings {
  * | `logIControlMode`     | bool     | -     | false     | No     | Enable the log of `joints_state::control_mode` (http://yarp.it/git-master/classyarp_1_1dev_1_1IControlMode.html.     |
  * | `logIInteractionMode`     | bool     | -     | false     | No     | Enable the log of `joints_state::interaction_mode` (http://yarp.it/git-master/classyarp_1_1dev_1_1IInteractionMode.html.     |
  * | `logIPidControl`     | bool     | -     | false     | No     | Enable the log of `PIDs::position_error`, `PIDs::position_reference`, `PIDs::torque_error`, `PIDs::torque_reference`(http://yarp.it/git-master/classyarp_1_1dev_1_1IPidControl.html).|
+ * | `logIPositionControl` | bool | - | false | No | Records `PIDs::position_reference` from the last `positionMove()` target and `PIDs::position_error` as target minus encoder position, in controlboard units. Records `NaN` for axes outside position mode or for unavailable readings. `logIPidControl` and `logControlBoardQuantities` take precedence for these channels. |
+ * | `logIPositionDirect` | bool | - | false | No | Records `PIDs::position_reference` from the last `setPosition()` command and `PIDs::position_error` as reference minus encoder position, in controlboard units. Records `NaN` for axes outside direct position mode or for unavailable readings. Can be combined with `logIPositionControl` and follows the same PID flag precedence. |
+ * | `logIVelocityControl` | bool | - | false | No | Records `PIDs::velocity_reference` from the last `velocityMove()` target and `PIDs::velocity_error` as target minus encoder velocity, in controlboard units. Records `NaN` for axes outside velocity mode or for unavailable readings. |
  * | `logIAmplifierControl`     | bool     | -     | false     | No     | Enable the log of `motors_state::pwm` and `motors_state::currents` (http://yarp.it/git-master/classyarp_1_1dev_1_1IAmplifierControl.html).     |
  * | `logIMotorTemperatures`     | bool     | -     | false     | No     | Enable the log of `motors_state::temperatures` available only with [yarp branch](https://github.com/ami-iit/yarp/tree/yarp-3.10.1-motor-temperature) (http://yarp.it/git-master/classyarp_1_1dev_1_1IMotor.html).     |
  * | `logControlBoardQuantities` | bool     | -     | false     | No     | Enable the log of all the quantities that requires the attach to a control board (`logIEncoders`, `logITorqueControl`, `logIMotorEncoders`, `logIControlMode`, `logIInteractionMode`, `logIPidControl`, `logIAmplifierControl`). |
@@ -129,6 +138,9 @@ struct TelemetryDeviceDumperSettings {
  *         <param name="logIControlMode">true</param>
  *         <param name="logIInteractionMode">true</param>
  *         <param name="logIPidControl">false</param>
+ *         <param name="logIPositionControl">false</param>
+ *         <param name="logIPositionDirect">false</param>
+ *         <param name="logIVelocityControl">false</param>
  *         <param name="logIAmplifierControl">true</param>
  *         <param name="logIMotorTemperatures">false</param>
  *         <param name="logIRawValuesPublisher">false</param>
@@ -195,6 +207,7 @@ private:
     bool attachAllControlBoards(const yarp::dev::PolyDriverList& p_list);
     bool openRemapperControlBoard(yarp::os::Searchable& config);
     void readSensors();
+    void readJointTracking();
     void readOdometryData();
     void readRawValuesData();
     void resizeBuffers(int size);
@@ -206,6 +219,9 @@ private:
         yarp::dev::IEncoders* encs{nullptr};
         yarp::dev::IMotorEncoders* imotenc{ nullptr };
         yarp::dev::IPidControl* pid{ nullptr };
+        yarp::dev::IPositionControl* position{ nullptr };
+        yarp::dev::IPositionDirect* positionDirect{ nullptr };
+        yarp::dev::IVelocityControl* velocity{ nullptr };
         yarp::dev::IAmplifierControl* amp{nullptr};
         yarp::dev::IControlMode* cmod{ nullptr };
         yarp::dev::IInteractionMode* imod{ nullptr };
@@ -225,6 +241,7 @@ private:
                         motorEnc, motorVel, motorAcc, motorTemp, controlModes, interactionModes,
                         odometryData;
 
+    std::vector<double> jointVelRef, jointVelErr;
     std::map<std::string, std::vector<std::int32_t>> rawDataValuesMap;
 
     std::vector<std::string> jointNames;

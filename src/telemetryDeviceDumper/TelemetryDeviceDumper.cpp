@@ -7,9 +7,11 @@
  */
 #include "TelemetryDeviceDumper.h"
 #include <yarp/conf/version.h>
+#include <yarp/os/SystemClock.h>
 #include <array>
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <string>
 
 using namespace robometry;
@@ -109,6 +111,13 @@ bool TelemetryDeviceDumper::loadSettingsFromConfig(yarp::os::Searchable& config)
     if (prop.check(logIPidControlOptionName.c_str())) {
         settings.logIPidControl = prop.find(logIPidControlOptionName.c_str()).asBool();
     }
+
+    // Native PID telemetry takes precedence for the position channels.
+    settings.logIPositionControl = prop.check("logIPositionControl", Value(false)).asBool()
+        && !settings.logIPidControl && !settings.logControlBoardQuantities;
+    settings.logIPositionDirect = prop.check("logIPositionDirect", Value(false)).asBool()
+        && !settings.logIPidControl && !settings.logControlBoardQuantities;
+    settings.logIVelocityControl = prop.check("logIVelocityControl", Value(false)).asBool();
 
     std::string logIAmplifierControlOptionName = "logIAmplifierControl";
     if (prop.check(logIAmplifierControlOptionName.c_str())) {
@@ -312,9 +321,16 @@ bool TelemetryDeviceDumper::openRemapperControlBoard(yarp::os::Searchable& confi
 
     // View relevant interfaces for the remappedControlBoard
     ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.multwrap);
-    // TODO: check if it has to be enabled by options
-    if (settings.logControlBoardQuantities || settings.logIEncoders) {
-        ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.encs);
+    // The encoder interface also reports the number of axes used to size the buffers.
+    ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.encs);
+    if (settings.logIPositionControl) {
+        ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.position);
+    }
+    if (settings.logIPositionDirect) {
+        ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.positionDirect);
+    }
+    if (settings.logIVelocityControl) {
+        ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.velocity);
     }
     if (settings.logControlBoardQuantities || settings.logIMotorEncoders) {
         ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.imotenc);
@@ -329,7 +345,8 @@ bool TelemetryDeviceDumper::openRemapperControlBoard(yarp::os::Searchable& confi
         ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.imot);
     
     }
-    if (settings.logControlBoardQuantities || settings.logIControlMode) {
+    if (settings.logControlBoardQuantities || settings.logIControlMode
+        || settings.logIPositionControl || settings.logIPositionDirect || settings.logIVelocityControl) {
         ok = ok && remappedControlBoard.view(remappedControlBoardInterfaces.cmod);
     }
     if (settings.logControlBoardQuantities || settings.logIInteractionMode) {
@@ -392,6 +409,10 @@ void TelemetryDeviceDumper::resizeBuffers(int size) {
     this->jointPos.resize(size);
     this->jointVel.resize(size);
     this->jointAcc.resize(size);
+    if (settings.logIVelocityControl) {
+        jointVelRef.resize(size);
+        jointVelErr.resize(size);
+    }
     // TODO see if it has to be enabled by options
     this->jointPosErr.resize(size);
     this->jointPosRef.resize(size);
@@ -427,10 +448,15 @@ bool TelemetryDeviceDumper::configBufferManager(yarp::os::Searchable& conf) {
         ok = ok && bufferManager.addChannel({ "joints_state::accelerations", {jointAcc.size(), 1}, m_bufferConfig.description_list, {"deg/s^2"} });
     }
 
-    // TODO check if it is more convenient having more BM
-    if (ok && (settings.logIPidControl || settings.logControlBoardQuantities)) {
+    if (ok && (settings.logIPidControl || settings.logControlBoardQuantities || settings.logIPositionControl || settings.logIPositionDirect)) {
         ok = ok && bufferManager.addChannel({ "PIDs::position_error", {jointPosErr.size(), 1}, m_bufferConfig.description_list });
         ok = ok && bufferManager.addChannel({ "PIDs::position_reference", {jointPosRef.size(), 1}, m_bufferConfig.description_list });
+    }
+    if (ok && settings.logIVelocityControl) {
+        ok = ok && bufferManager.addChannel({ "PIDs::velocity_reference", {jointVelRef.size(), 1}, m_bufferConfig.description_list });
+        ok = ok && bufferManager.addChannel({ "PIDs::velocity_error", {jointVelErr.size(), 1}, m_bufferConfig.description_list });
+    }
+    if (ok && (settings.logIPidControl || settings.logControlBoardQuantities)) {
         ok = ok && bufferManager.addChannel({ "PIDs::torque_error", {jointTrqErr.size(), 1}, m_bufferConfig.description_list });
         ok = ok && bufferManager.addChannel({ "PIDs::torque_reference", {jointTrqRef.size(), 1}, m_bufferConfig.description_list });
     }
@@ -528,6 +554,80 @@ bool TelemetryDeviceDumper::close()
 }
 
 
+void TelemetryDeviceDumper::readJointTracking()
+{
+#if YARP_VERSION_MAJOR >= 4
+    using Mode = yarp::dev::ControlModeEnum;
+    constexpr auto positionMode = Mode::VOCAB_CM_POSITION;
+    constexpr auto positionDirectMode = Mode::VOCAB_CM_POSITION_DIRECT;
+    constexpr auto velocityMode = Mode::VOCAB_CM_VELOCITY;
+#else
+    using Mode = int;
+    constexpr auto positionMode = VOCAB_CM_POSITION;
+    constexpr auto positionDirectMode = VOCAB_CM_POSITION_DIRECT;
+    constexpr auto velocityMode = VOCAB_CM_VELOCITY;
+#endif
+    const auto& board = remappedControlBoardInterfaces;
+    const bool logPosition = settings.logIPositionControl || settings.logIPositionDirect;
+    const double timestamp = yarp::os::SystemClock::nowSystem();
+    const double missing = std::numeric_limits<double>::quiet_NaN();
+    if (logPosition) {
+        std::fill(jointPosRef.begin(), jointPosRef.end(), missing);
+        std::fill(jointPosErr.begin(), jointPosErr.end(), missing);
+    }
+    if (settings.logIVelocityControl) {
+        std::fill(jointVelRef.begin(), jointVelRef.end(), missing);
+        std::fill(jointVelErr.begin(), jointVelErr.end(), missing);
+    }
+
+    for (int axis = 0; axis < static_cast<int>(jointPos.size()); ++axis) {
+        Mode mode{};
+#if YARP_VERSION_MAJOR >= 4
+        if (!board.cmod->getControlMode(axis, mode)) {
+#else
+        if (!board.cmod->getControlMode(axis, &mode)) {
+#endif
+            continue;
+        }
+
+        double reference = missing;
+        double measured = missing;
+        if ((settings.logIPositionControl && mode == positionMode)
+            || (settings.logIPositionDirect && mode == positionDirectMode)) {
+            const auto hasReference = mode == positionMode
+                ? board.position->getTargetPosition(axis, &reference)
+                : board.positionDirect->getRefPosition(axis, &reference);
+            if (hasReference && std::isfinite(reference)) {
+                jointPosRef[axis] = reference;
+                if (board.encs->getEncoder(axis, &measured) && std::isfinite(measured)) {
+                    jointPosErr[axis] = reference - measured;
+                }
+            }
+        } else if (settings.logIVelocityControl && mode == velocityMode) {
+#if YARP_VERSION_MAJOR >= 4
+            const auto hasReference = board.velocity->getTargetVelocity(axis, &reference);
+#else
+            const auto hasReference = board.velocity->getRefVelocity(axis, &reference);
+#endif
+            if (hasReference && std::isfinite(reference)) {
+                jointVelRef[axis] = reference;
+                if (board.encs->getEncoderSpeed(axis, &measured) && std::isfinite(measured)) {
+                    jointVelErr[axis] = reference - measured;
+                }
+            }
+        }
+    }
+
+    if (logPosition) {
+        bufferManager.push_back(jointPosRef, timestamp, "PIDs::position_reference");
+        bufferManager.push_back(jointPosErr, timestamp, "PIDs::position_error");
+    }
+    if (settings.logIVelocityControl) {
+        bufferManager.push_back(jointVelRef, timestamp, "PIDs::velocity_reference");
+        bufferManager.push_back(jointVelErr, timestamp, "PIDs::velocity_error");
+    }
+}
+
 void TelemetryDeviceDumper::readSensors()
 {
     bool ok{true};
@@ -575,6 +675,10 @@ void TelemetryDeviceDumper::readSensors()
         }
 
 
+    }
+
+    if (settings.logIPositionControl || settings.logIPositionDirect || settings.logIVelocityControl) {
+        readJointTracking();
     }
 
     // Read PID
